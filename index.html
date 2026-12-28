@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeCraft — Professional Resume Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">R</span> Resume<span>Craft</span></a>
+  <div class="top-actions"><span class="save-state" id="saveState">● All changes saved locally</span><button class="btn btn-light" id="resetBtn">Reset</button><button class="btn btn-primary" id="downloadBtn">↓ Download PDF</button></div>
+</header>
+<div class="mobile-toolbar">
+  <label class="mobile-section-label" for="mobileSection">EDIT SECTION</label>
+  <select id="mobileSection" aria-label="Choose resume section">
+    <option value="personal">Personal details</option><option value="summary">Professional summary</option>
+    <option value="education">Education</option><option value="experience">Experience</option>
+    <option value="projects">Projects</option><option value="skills">Technical skills</option>
+    <option value="certifications">Certifications</option><option value="extras">Additional details</option>
+  </select>
+  <div class="mobile-view-switch" role="group" aria-label="Choose view">
+    <button type="button" class="active" data-mobile-view="editor">✎ Edit</button>
+    <button type="button" data-mobile-view="preview">▤ Preview</button>
+  </div>
+</div>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="side-heading">RESUME WORKSPACE</div>
+    <button class="nav-item active" data-target="personal"><span>01</span> Personal details</button>
+    <button class="nav-item" data-target="summary"><span>02</span> Professional summary</button>
+    <button class="nav-item" data-target="education"><span>03</span> Education</button>
+    <button class="nav-item" data-target="experience"><span>04</span> Experience</button>
+    <button class="nav-item" data-target="projects"><span>05</span> Projects</button>
+    <button class="nav-item" data-target="skills"><span>06</span> Skills</button>
+    <button class="nav-item" data-target="certifications"><span>07</span> Certifications</button>
+    <button class="nav-item" data-target="extras"><span>08</span> Additional details</button>
+    <div class="sidebar-bottom"><div class="tip-card"><div class="tip-icon">✦</div><strong>Make it yours</strong><p>Complete each section and watch your resume take shape in the preview.</p></div><div class="privacy-note">🔒 Your information stays in this browser.</div></div>
+  </aside>
+  <main class="editor-area">
+    <div class="workspace-heading"><div><div class="eyebrow">RESUME EDITOR / <span id="sectionLabel">PERSONAL DETAILS</span></div><h1>Build your resume</h1><p>Create a polished, recruiter-ready resume with your own information.</p></div><div class="completion"><div class="completion-top"><span>Profile completion</span><strong id="completionValue">0%</strong></div><div class="progress"><span id="progressBar"></span></div></div></div>
+    <div class="editor-card">
+      <section class="editor-section active" id="personal">
+        <div class="section-title"><div><span class="step-label">SECTION 01</span><h2>Personal details</h2><p>Start with the information recruiters use to contact you.</p></div><span class="section-symbol">◎</span></div>
+        <div class="form-grid">
+          <label class="field full">Full name *<input data-bind="name" placeholder="e.g. vaibhavalaxmi Naik"></label>
+          <label class="field">Professional title<input data-bind="title" placeholder="e.g. Computer Science Engineering Student"></label>
+          <label class="field">Email address<input data-bind="email" type="email" placeholder="name@example.com"></label>
+          <label class="field">Phone number<input data-bind="phone" placeholder="+91 98765 43210"></label>
+          <label class="field">Location<input data-bind="location" placeholder="City, State, India"></label>
+          <label class="field">LinkedIn URL<input data-bind="linkedin" placeholder="linkedin.com/in/your-profile"></label>
+          <label class="field">GitHub / Portfolio URL<input data-bind="website" placeholder="github.com/yourusername"></label>
+        </div>
+      </section>
+      <section class="editor-section" id="summary">
+        <div class="section-title"><div><span class="step-label">SECTION 02</span><h2>Professional summary</h2><p>Write a short introduction focused on your strengths and career goals.</p></div><span class="section-symbol">✎</span></div>
+        <label class="field">Career summary<textarea data-bind="summary" rows="6" placeholder="Engineering student with a strong interest in software development, web technologies and problem solving. Experienced in building..."></textarea></label>
+        <p class="field-hint">Tip: Keep it specific. Mention your field, strongest skills and the kind of role you are targeting.</p>
+      </section>
+      <section class="editor-section" id="education">
+        <div class="section-title"><div><span class="step-label">SECTION 03</span><h2>Education</h2><p>Add your degree, branch, college and academic performance.</p></div><span class="section-symbol">▤</span></div>
+        <div id="educationList" class="repeat-list"></div><button class="add-btn" data-add="education">＋ Add education</button>
+      </section>
+      <section class="editor-section" id="experience">
+        <div class="section-title"><div><span class="step-label">SECTION 04</span><h2>Work experience</h2><p>Include internships, jobs, freelance work or relevant training.</p></div><span class="section-symbol">▣</span></div>
+        <div id="experienceList" class="repeat-list"></div><button class="add-btn" data-add="experience">＋ Add experience</button>
+      </section>
+      <section class="editor-section" id="projects">
+        <div class="section-title"><div><span class="step-label">SECTION 05</span><h2>Projects</h2><p>Showcase academic, personal and engineering projects.</p></div><span class="section-symbol">⌘</span></div>
+        <div id="projectsList" class="repeat-list"></div><button class="add-btn" data-add="projects">＋ Add project</button>
+      </section>
+      <section class="editor-section" id="skills">
+        <div class="section-title"><div><span class="step-label">SECTION 06</span><h2>Technical skills</h2><p>Separate your technical strengths into clear categories.</p></div><span class="section-symbol">⚙</span></div>
+        <div class="form-grid">
+          <label class="field full">Programming languages<input data-bind="programming" placeholder="Java, Python, C, JavaScript"></label>
+          <label class="field full">Web technologies<input data-bind="webskills" placeholder="HTML, CSS, React, Node.js, PHP"></label>
+          <label class="field full">Databases & tools<input data-bind="tools" placeholder="PostgreSQL, MySQL, Git, VS Code"></label>
+          <label class="field full">Core engineering / domain skills<input data-bind="domains" placeholder="Data structures, DBMS, networking, machine learning"></label>
+          <label class="field full">Soft skills<input data-bind="softskills" placeholder="Communication, teamwork, problem solving"></label>
+        </div>
+        <p class="field-hint">Separate skills with commas. Empty categories will not appear in your resume.</p>
+      </section>
+      <section class="editor-section" id="certifications">
+        <div class="section-title"><div><span class="step-label">SECTION 07</span><h2>Certifications & achievements</h2><p>Add courses, certificates, awards and notable achievements.</p></div><span class="section-symbol">✧</span></div>
+        <div id="certificationsList" class="repeat-list"></div><button class="add-btn" data-add="certifications">＋ Add certification / achievement</button>
+      </section>
+      <section class="editor-section" id="extras">
+        <div class="section-title"><div><span class="step-label">SECTION 08</span><h2>Additional details</h2><p>Include languages, interests and other relevant information.</p></div><span class="section-symbol">＋</span></div>
+        <div class="form-grid">
+          <label class="field full">Languages known<input data-bind="languages" placeholder="English, Kannada, Hindi"></label>
+          <label class="field full">Interests / Hobbies<input data-bind="interests" placeholder="Open-source development, technology, reading"></label>
+          <label class="field full">Additional information<textarea data-bind="additional" rows="3" placeholder="Any other relevant details you want recruiters to know"></textarea></label>
+        </div>
+      </section>
+      <div class="editor-footer"><button class="btn btn-light" id="prevBtn">← Previous</button><span id="stepCount">Step 1 of 8</span><button class="btn btn-primary" id="nextBtn">Next section →</button></div>
+    </div>
+  </main>
+  <aside class="preview-area">
+    <div class="preview-head"><div><strong>Live preview</strong><span>Updates as you type</span></div><select id="templateSelect" aria-label="Resume template"><option value="modern">Modern</option><option value="classic">Classic</option><option value="minimal">Minimal</option></select></div>
+    <div class="paper-wrap"><article class="resume-paper modern" id="resumePreview">
+      <header class="resume-header"><h1 id="pName">Your Name</h1><div id="pTitle" class="resume-title">Your Professional Title</div><div class="contact-line" id="pContact">Email · Phone · Location</div><div class="links-line" id="pLinks"></div></header>
+      <section class="resume-block" id="pSummaryBlock"><h2>Profile</h2><p id="pSummary">Your professional summary will appear here. Add a few lines about your background, strengths and career goals.</p></section>
+      <section class="resume-block" id="pEducationBlock"><h2>Education</h2><div id="pEducation"><p class="placeholder">Your education details will appear here.</p></div></section>
+      <section class="resume-block" id="pExperienceBlock"><h2>Experience</h2><div id="pExperience"><p class="placeholder">Add your work experience or internships.</p></div></section>
+      <section class="resume-block" id="pProjectsBlock"><h2>Projects</h2><div id="pProjects"><p class="placeholder">Your projects will appear here.</p></div></section>
+      <section class="resume-block" id="pSkillsBlock"><h2>Technical skills</h2><div id="pSkills"><p class="placeholder">Add your technical skills.</p></div></section>
+      <section class="resume-block" id="pCertificationsBlock"><h2>Certifications & achievements</h2><div id="pCertifications"></div></section>
+      <section class="resume-block" id="pExtrasBlock"><h2>Additional information</h2><div id="pExtras"></div></section>
+    </article></div>
+    <div class="preview-foot"><span>US Letter / A4 friendly</span><span>Use Download PDF to print</span></div>
+  </aside>
+</div>
+<script src="app.js"></script>
+</body></html>
