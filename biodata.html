@@ -2,321 +2,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Bio-data</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeCraft — Personal Bio-data</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f4f9;
-            color: #263247;
-            padding: 30px 15px;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: auto;
-            background: white;
-            border-radius: 12px;
-            padding: 35px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
-        }
-
-        header {
-            text-align: center;
-            border-bottom: 2px solid #243b65;
-            padding-bottom: 20px;
-            margin-bottom: 25px;
-        }
-
-        header h1 {
-            color: #243b65;
-            font-size: 30px;
-            letter-spacing: 2px;
-        }
-
-        header p {
-            color: #777;
-            margin-top: 8px;
-        }
-
-        .section {
-            margin-bottom: 25px;
-        }
-
-        .section h2 {
-            background: #243b65;
-            color: white;
-            padding: 11px 15px;
-            font-size: 17px;
-            border-radius: 5px;
-            margin-bottom: 15px;
-        }
-
-        .details {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px 25px;
-        }
-
-        .field {
-            padding: 7px 0;
-            border-bottom: 1px solid #e5e8ed;
-        }
-
-        .field strong {
-            display: block;
-            font-size: 12px;
-            color: #69758a;
-            margin-bottom: 6px;
-        }
-
-        .field span {
-            font-size: 15px;
-            color: #263247;
-        }
-
-        .declaration {
-            line-height: 1.7;
-            font-size: 14px;
-            margin-top: 10px;
-        }
-
-        .signature {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 45px;
-            gap: 20px;
-        }
-
-        .signature div {
-            border-top: 1px solid #555;
-            padding-top: 8px;
-            width: 180px;
-            text-align: center;
-        }
-
-        .actions {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 25px;
-            flex-wrap: wrap;
-        }
-
-        button, .back-link {
-            padding: 12px 22px;
-            border: none;
-            border-radius: 6px;
-            background: #243b65;
-            color: white;
-            cursor: pointer;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        button:hover, .back-link:hover {
-            background: #38578c;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 22px 16px;
-            }
-
-            .details {
-                grid-template-columns: 1fr;
-            }
-
-            header h1 {
-                font-size: 24px;
-            }
-        }
-
-        @media print {
-            body {
-                background: white;
-                padding: 0;
-            }
-
-            .container {
-                box-shadow: none;
-                max-width: 100%;
-                padding: 20px;
-            }
-
-            .actions {
-                display: none;
-            }
-        }
-    </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f2f4f8;color:#263247;padding:30px 15px}
+.container{max-width:900px;margin:auto;background:white;padding:35px;border-radius:12px;box-shadow:0 8px 30px #17233b12}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:25px}
+.top a,.actions button{background:#243b65;color:white;text-decoration:none;border:0;padding:11px 18px;border-radius:6px;cursor:pointer;font-size:14px}
+.top a:hover,.actions button:hover{background:#38578c}
+.heading{text-align:center;border-bottom:2px solid #243b65;padding-bottom:22px;margin-bottom:25px}
+.heading h1{font:800 30px Manrope,sans-serif;color:#243b65;letter-spacing:2px}
+.heading p{color:#778197;margin-top:7px}
+.section{margin-bottom:25px}
+.section h2{background:#243b65;color:white;padding:11px 15px;border-radius:5px;font-size:17px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 25px}
+.field{border-bottom:1px solid #e5e8ed;padding:8px 0;min-width:0}
+.field strong{display:block;font-size:12px;color:#69758a;margin-bottom:6px}
+.field span{font-size:15px;overflow-wrap:anywhere}
+.extra-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.extra-form label{font-size:13px;color:#69758a}
+.extra-form input,.extra-form textarea{display:block;width:100%;padding:11px;border:1px solid #dce1e9;border-radius:6px;margin-top:6px;font:14px 'DM Sans',sans-serif}
+.extra-form textarea{resize:vertical}
+.entry{padding:10px 0;border-bottom:1px solid #e5e8ed}
+.entry strong{color:#243b65}
+.entry p{font-size:14px;color:#596579;margin-top:5px;line-height:1.5}
+.declaration{line-height:1.7;font-size:14px}
+.signature{display:flex;justify-content:space-between;gap:25px;margin-top:45px}
+.signature div{border-top:1px solid #555;padding-top:8px;width:180px;text-align:center;font-size:14px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.empty{color:#929baa;font-size:14px;padding:8px 0}
+@media(max-width:600px){
+ body{padding:12px 8px}
+ .container{padding:20px 15px}
+ .grid,.extra-form{grid-template-columns:1fr}
+ .heading h1{font-size:24px}
+}
+@media print{
+ body{background:white;padding:0}
+ .container{box-shadow:none;max-width:100%;padding:15px}
+ .top,.actions,.extra-editor{display:none!important}
+}
+</style>
 </head>
 
 <body>
-
 <div class="container">
 
-    <header>
-        <h1>PERSONAL BIO-DATA</h1>
-        <p>Personal and Family Information</p>
-    </header>
+<div class="top">
+  <a href="index.html">← Back to Resume</a>
+  <a href="index.html">Edit Resume</a>
+</div>
 
-    <section class="section">
-        <h2>Personal Information</h2>
+<header class="heading">
+  <h1>PERSONAL BIO-DATA</h1>
+  <p id="personTitle">Personal and Educational Information</p>
+</header>
 
-        <div class="details">
-            <div class="field">
-                <strong>Full Name</strong>
-                <span>Your Full Name</span>
-            </div>
+<section class="section">
+  <h2>Personal Information</h2>
+  <div class="grid">
+    <div class="field"><strong>Full Name</strong><span id="name">-</span></div>
+    <div class="field"><strong>Professional Title</strong><span id="title">-</span></div>
+    <div class="field"><strong>Email Address</strong><span id="email">-</span></div>
+    <div class="field"><strong>Mobile Number</strong><span id="phone">-</span></div>
+    <div class="field"><strong>Location / Address</strong><span id="location">-</span></div>
+    <div class="field"><strong>LinkedIn</strong><span id="linkedin">-</span></div>
+    <div class="field"><strong>Portfolio / GitHub</strong><span id="website">-</span></div>
+    <div class="field"><strong>Date of Birth</strong><span id="dob">Not provided</span></div>
+    <div class="field"><strong>Gender</strong><span id="gender">Not provided</span></div>
+    <div class="field"><strong>Nationality</strong><span id="nationality">Not provided</span></div>
+    <div class="field"><strong>Religion</strong><span id="religion">Not provided</span></div>
+    <div class="field"><strong>Marital Status</strong><span id="marital">Not provided</span></div>
+    <div class="field"><strong>Blood Group</strong><span id="blood">Not provided</span></div>
+  </div>
+</section>
 
-            <div class="field">
-                <strong>Date of Birth</strong>
-                <span>DD/MM/YYYY</span>
-            </div>
+<section class="section">
+  <h2>Educational Qualification</h2>
+  <div id="education"><p class="empty">No education details added yet. Add them in ResumeCraft.</p></div>
+</section>
 
-            <div class="field">
-                <strong>Gender</strong>
-                <span>Your Gender</span>
-            </div>
+<section class="section">
+  <h2>Skills and Languages</h2>
+  <div class="grid">
+    <div class="field"><strong>Programming Languages</strong><span id="programming">-</span></div>
+    <div class="field"><strong>Web Technologies</strong><span id="webskills">-</span></div>
+    <div class="field"><strong>Databases and Tools</strong><span id="tools">-</span></div>
+    <div class="field"><strong>Languages Known</strong><span id="languages">-</span></div>
+    <div class="field"><strong>Interests / Hobbies</strong><span id="interests">-</span></div>
+  </div>
+</section>
 
-            <div class="field">
-                <strong>Nationality</strong>
-                <span>Indian</span>
-            </div>
+<section class="section">
+  <h2>Family Information</h2>
+  <div class="grid">
+    <div class="field"><strong>Father's Name</strong><span id="father">Not provided</span></div>
+    <div class="field"><strong>Mother's Name</strong><span id="mother">Not provided</span></div>
+    <div class="field"><strong>Father's Occupation</strong><span id="fatherJob">Not provided</span></div>
+    <div class="field"><strong>Mother's Occupation</strong><span id="motherJob">Not provided</span></div>
+    <div class="field"><strong>Number of Siblings</strong><span id="siblings">Not provided</span></div>
+  </div>
+</section>
 
-            <div class="field">
-                <strong>Religion</strong>
-                <span>Your Religion</span>
-            </div>
+<section class="section">
+  <h2>Additional Information</h2>
+  <p id="additional" class="empty">No additional information provided.</p>
+</section>
 
-            <div class="field">
-                <strong>Marital Status</strong>
-                <span>Single / Married</span>
-            </div>
+<section class="section">
+  <h2>Declaration</h2>
+  <p class="declaration">
+    I hereby declare that all the information provided above is true
+    and correct to the best of my knowledge and belief.
+  </p>
+  <div class="signature">
+    <div>Place</div>
+    <div>Signature</div>
+  </div>
+</section>
 
-            <div class="field">
-                <strong>Languages Known</strong>
-                <span>English, Hindi, Kannada</span>
-            </div>
+<section class="section extra-editor">
+  <h2>Add Additional Bio-data Details</h2>
+  <p style="font-size:13px;color:#69758a;margin-bottom:15px">
+    These details are saved separately and will remain available when you reopen this page in the same browser.
+  </p>
 
-            <div class="field">
-                <strong>Blood Group</strong>
-                <span>Your Blood Group</span>
-            </div>
-        </div>
-    </section>
+  <div class="extra-form">
+    <label>Date of Birth<input data-extra="dob" placeholder="DD/MM/YYYY"></label>
+    <label>Gender<input data-extra="gender" placeholder="Enter gender"></label>
+    <label>Nationality<input data-extra="nationality" placeholder="Indian"></label>
+    <label>Religion<input data-extra="religion" placeholder="Optional"></label>
+    <label>Marital Status<input data-extra="marital" placeholder="Single / Married"></label>
+    <label>Blood Group<input data-extra="blood" placeholder="Optional"></label>
+    <label>Father's Name<input data-extra="father" placeholder="Father's full name"></label>
+    <label>Mother's Name<input data-extra="mother" placeholder="Mother's full name"></label>
+    <label>Father's Occupation<input data-extra="fatherJob" placeholder="Occupation"></label>
+    <label>Mother's Occupation<input data-extra="motherJob" placeholder="Occupation"></label>
+    <label>Number of Siblings<input data-extra="siblings" placeholder="Number"></label>
+  </div>
+</section>
 
-    <section class="section">
-        <h2>Contact Information</h2>
-
-        <div class="details">
-            <div class="field">
-                <strong>Mobile Number</strong>
-                <span>Your Mobile Number</span>
-            </div>
-
-            <div class="field">
-                <strong>Email Address</strong>
-                <span>yourmail@example.com</span>
-            </div>
-
-            <div class="field">
-                <strong>Permanent Address</strong>
-                <span>Your Permanent Address</span>
-            </div>
-
-            <div class="field">
-                <strong>Current Address</strong>
-                <span>Your Current Address</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <h2>Family Information</h2>
-
-        <div class="details">
-            <div class="field">
-                <strong>Father's Name</strong>
-                <span>Father's Full Name</span>
-            </div>
-
-            <div class="field">
-                <strong>Mother's Name</strong>
-                <span>Mother's Full Name</span>
-            </div>
-
-            <div class="field">
-                <strong>Father's Occupation</strong>
-                <span>Occupation</span>
-            </div>
-
-            <div class="field">
-                <strong>Mother's Occupation</strong>
-                <span>Occupation</span>
-            </div>
-
-            <div class="field">
-                <strong>Number of Siblings</strong>
-                <span>Number of Siblings</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <h2>Educational Qualification</h2>
-
-        <div class="details">
-            <div class="field">
-                <strong>Highest Qualification</strong>
-                <span>Your Qualification</span>
-            </div>
-
-            <div class="field">
-                <strong>College / Institution</strong>
-                <span>Institution Name</span>
-            </div>
-
-            <div class="field">
-                <strong>University</strong>
-                <span>University Name</span>
-            </div>
-
-            <div class="field">
-                <strong>Year of Passing</strong>
-                <span>Year</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <h2>Declaration</h2>
-
-        <p class="declaration">
-            I hereby declare that all the information provided above
-            is true and correct to the best of my knowledge and belief.
-        </p>
-
-        <div class="signature">
-            <div>Place</div>
-            <div>Signature</div>
-        </div>
-    </section>
-
-    <div class="actions">
-        <a href="index.html" class="back-link">Back to Resume</a>
-        <button onclick="window.print()">Print / Save as PDF</button>
-    </div>
+<div class="actions">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button onclick="window.location.href='index.html'">Back to Resume</button>
+</div>
 
 </div>
 
+<script>
+const resumeKey = 'resumecraft-v1';
+const bioKey = 'resumecraft-biodata-v1';
+
+function setValue(id,value,placeholder='-'){
+  document.getElementById(id).textContent =
+    value && String(value).trim() ? value : placeholder;
+}
+
+function addEducation(items){
+  const host=document.getElementById('education');
+  host.replaceChildren();
+
+  if(!items || !items.length){
+    const p=document.createElement('p');
+    p.className='empty';
+    p.textContent='No education details added yet. Add them in ResumeCraft.';
+    host.appendChild(p);
+    return;
+  }
+
+  items.forEach(item=>{
+    const entry=document.createElement('div');
+    entry.className='entry';
+
+    const title=document.createElement('strong');
+    title.textContent=item.degree || 'Qualification';
+
+    const details=document.createElement('p');
+    details.textContent=[
+      item.college,item.location,item.year,
+      item.grade ? 'CGPA / Percentage: '+item.grade : ''
+    ].filter(Boolean).join(' • ');
+
+    entry.append(title,details);
+    host.appendChild(entry);
+  });
+}
+
+function loadBioData(){
+  let resume={},extra={};
+
+  try{
+    resume=JSON.parse(localStorage.getItem(resumeKey)||'{}');
+    extra=JSON.parse(localStorage.getItem(bioKey)||'{}');
+  }catch(error){
+    console.error('Unable to read saved information',error);
+  }
+
+  ['name','title','email','phone','location','linkedin','website',
+   'programming','webskills','tools','languages','interests','additional'
+  ].forEach(key=>setValue(key,resume[key]));
+
+  addEducation(resume.education);
+
+  Object.keys(extra).forEach(key=>{
+    const input=document.querySelector('[data-extra="'+key+'"]');
+    if(input) input.value=extra[key] || '';
+    setValue(key,extra[key],'Not provided');
+  });
+}
+
+document.querySelectorAll('[data-extra]').forEach(input=>{
+  input.addEventListener('input',()=>{
+    let extra={};
+    try{
+      extra=JSON.parse(localStorage.getItem(bioKey)||'{}');
+    }catch(error){}
+    extra[input.dataset.extra]=input.value;
+    localStorage.setItem(bioKey,JSON.stringify(extra));
+    setValue(input.dataset.extra,input.value,'Not provided');
+  });
+});
+
+loadBioData();
+</script>
 </body>
 </html>
